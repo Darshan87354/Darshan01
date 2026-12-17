@@ -1,0 +1,2 @@
+scan_id,target_url,scan_timestamp,pattern_category,severity,confidence_score,suspicious_text,evidence,explanation,rule_code
+6,https://dl.flipkart.com/s/6pot1ZNNNN,2026-11-23T12:40:05.999851,None,None,1.0,N/A,No suspicious dark patterns detected,Page evaluated clean under rule set,CLEAN

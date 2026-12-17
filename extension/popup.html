@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NudgeShield Inspector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="extension-container">
+    <!-- Header -->
+    <header class="ext-header">
+      <div class="logo-area">
+        <div class="logo-icon">🛡️</div>
+        <div>
+          <h1 class="logo-title">NudgeShield</h1>
+          <p class="logo-subtitle">Dark Pattern Inspector</p>
+        </div>
+      </div>
+      <div id="connectionStatus" class="status-indicator status-disconnected" title="Backend Status"></div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button id="tabScanBtn" class="tab-btn active">Scan Page</button>
+      <button id="tabSettingsBtn" class="tab-btn">Settings</button>
+    </div>
+
+    <!-- Scan Tab Content -->
+    <main id="tabScan" class="tab-content active">
+      <div class="target-box">
+        <span class="target-label">Current Page:</span>
+        <div id="currentUrlDisplay" class="target-url">Detecting active tab...</div>
+      </div>
+
+      <button id="startScanBtn" class="primary-btn">
+        <span class="btn-icon">⚡</span> Scan Active Page
+      </button>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Extracting DOM & Evaluating 13 Pattern Categories...</p>
+      </div>
+
+      <!-- Results Area -->
+      <div id="resultsArea" class="results-area hidden">
+        <div class="risk-card">
+          <div class="risk-gauge-container">
+            <div id="riskScoreDisplay" class="risk-number">0</div>
+            <div class="risk-max">/100</div>
+          </div>
+          <div class="risk-details">
+            <div id="riskLevelBadge" class="risk-badge badge-safe">SAFE</div>
+            <p id="riskSummaryText" class="risk-summary">No dark patterns detected.</p>
+          </div>
+        </div>
+
+        <div class="findings-header">
+          <span>Detected Patterns (<b id="detectionsCount">0</b>)</span>
+        </div>
+
+        <div id="detectionsList" class="detections-list">
+          <!-- Populated dynamically -->
+        </div>
+
+        <a id="viewFullReportLink" href="#" target="_blank" class="secondary-btn hidden">
+          View Full Interactive Report &rarr;
+        </a>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" class="error-box hidden">
+        <span id="errorMessage">Error</span>
+      </div>
+    </main>
+
+    <!-- Settings Tab Content -->
+    <section id="tabSettings" class="tab-content hidden">
+      <div class="settings-form">
+        <label for="backendUrlInput">API Server URL</label>
+        <input type="text" id="backendUrlInput" value="http://localhost:5000" placeholder="http://localhost:5000">
+
+        <label for="apiKeyInput">Personal API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="ns_xxxxxxxxxxxxxxxxxxxxxxxx">
+        <p class="field-hint">Generate an API key in your NudgeShield web profile to pair.</p>
+
+        <button id="saveSettingsBtn" class="secondary-btn">Save Configuration</button>
+        <div id="settingsFeedback" class="feedback-msg hidden">Saved!</div>
+      </div>
+
+      <div class="privacy-notice">
+        <h4>🔒 Security & Privacy Notice</h4>
+        <p>NudgeShield strictly ignores passwords, credit cards, CVVs, and private form data. Only public, visible UI text is analyzed.</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="ext-footer">
+      <p>Chrome &bull; Edge &bull; Firefox Compatible &bull; v1.1.0</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
